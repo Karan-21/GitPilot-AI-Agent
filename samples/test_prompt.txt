@@ -1,0 +1,37 @@
+# Prompt: Building a Modern React Web Application with Turborepo
+
+## Objective
+
+Set up a monorepo environment using pnpm workspaces and Turborepo, and create a sample React web application using the latest technology stack within it.
+
+## Detailed Requirements
+
+1.  **Project Initialization:**
+    *   Use `pnpm init` to create the root `package.json`.
+    *   Configure the `pnpm-workspace.yaml` file to use `pnpm` workspaces.
+    *   Add `Turborepo` as a development dependency and configure basic `turbo.json` settings.
+
+2.  **Monorepo Structure:**
+    *   Create `apps` and `packages` directories.
+    *   `apps/web`: Directory where the sample React application will be located.
+    *   `packages/ui`: A React component library package for shared use.
+    *   `packages/tsconfig`: A package for shared TypeScript configuration.
+
+3.  **Web Application (`apps/web`):**
+    *   Create a new web application using `Vite` with `React` + `TypeScript`.
+    *   Add the following libraries as dependencies:
+        *   `@radix-ui/themes`: Used for UI components.
+        *   `@fortawesome/fontawesome-svg-core`, `@fortawesome/react-fontawesome` and related icon packages: Used for icons.
+        *   `@tanstack/react-query`: Used for data fetching and state management.
+        *   `zod`: Used for data validation.
+    *   Implement a sample page in the `App.tsx` file with the following features:
+        *   Use Radix UI's `Button` and `Card` components.
+        *   Display Font Awesome icons inside buttons.
+        *   Use `zod` to define the response schema for the `https://jsonplaceholder.typicode.com/todos/1` API, fetch data, and validate it against the schema.
+        *   Use `useQuery` to display the validated data as a title inside the Card. Also handle loading and error states simply.
+
+4.  **Script Configuration:**
+    *   Configure the root `package.json` to run `dev`, `build`, and `lint` scripts using Turborepo. (e.g., `"dev": "turbo dev"`)
+
+5.  **Final Execution:**
+    *   Once all configuration is complete, run the `pnpm dev` (or `turbo dev`) command from the root directory to verify that the web application starts normally.
